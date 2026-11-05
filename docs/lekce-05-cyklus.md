@@ -1,9 +1,10 @@
-# Protokol životního cyklu — Lekce 05
+# Lekce 05 – tabulka životního cyklu
 
-| Scénář | Předpoklad | Skutečnost (Logcat) |
-|---|---|---|
-| **1. Studený start (Cold start)** | onCreate, onStart, onResume | onCreate (savedInstanceState = null), onStart, onResume |
-| **2. Rotace obrazovky (Rotate)** | onPause, onStop, onDestroy, onCreate, onStart, onResume | onPause, onStop, onDestroy (isFinishing = false), onCreate (savedInstanceState = Bundle), onStart, onResume |
-| **3. Domovské tlačítko (Home)** | onPause, onStop | onPause, onStop |
-| **4. Návrat z domova (Resume)** | onRestart, onStart, onResume | onRestart, onStart, onResume |
-| **5. Tlačítko Zpět (Back)** | onPause, onStop, onDestroy | onPause, onStop, onDestroy (isFinishing = true) |
+| Scénář | Můj předpoklad | Skutečnost z Logcatu | Proč se to liší |
+|---|---|---|---|
+| 1. Start aplikace z ikony | onCreate, onStart, onResume | onCreate (savedInstanceState = null), onStart, onResume | Neliší se. `savedInstanceState` je `null`, protože jde o úplně nový start a nemá co obnovovat. |
+| 2. Rotace displeje | onPause, onStop, onDestroy, onCreate, onStart, onResume | onPause -> onStop -> onDestroy (isFinishing = false) -> onCreate (savedInstanceState = Bundle) -> onStart -> onResume | Neliší se. Změna konfigurace (orientace) zničí instanci aktivity a vytvoří novou pro nové rozvržení. `isFinishing = false` znamená, že to systém ničí kvůli změně konfigurace, ne že by uživatel odešel; proto v novém `onCreate` přichází neprázdný `Bundle` s uloženým stavem. |
+| 3. Stisk Home | onPause, onStop | onPause -> onStop | Neliší se. Aktivita přestane být viditelná, ale instance zůstává v paměti (žádný `onDestroy`), protože uživatel se může vrátit. |
+| 4. Návrat do aplikace | onRestart, onStart, onResume | onRestart -> onStart -> onResume | Neliší se. Instance přežila zastavení, proto se nevolá `onCreate`, ale `onRestart` (vrácení z `stopped`). |
+| 5. Stisk Zpět na MainActivity | onPause, onStop, onDestroy | onPause -> onStop -> onDestroy (isFinishing = true) | Neliší se. Zpět na kořenové aktivitě ji ukončí: `isFinishing = true` říká, že je to záměr uživatele, takže se stav neuchovává. |
+| 6. adb shell am kill na pozadí + návrat | onPause, onStop (na pozadí); po zabití procesu žádný další callback; při návratu nový proces: onCreate (savedInstanceState = Bundle), onStart, onResume | Na pozadí: onPause -> onStop. Po `am kill` (PID 19577 -> po návratu nový PID 19641) nepřišel **žádný** callback, `onDestroy` se nevolal. Návrat: onCreate (savedInstanceState = Bundle[{android:viewHierarchyState=..., ...}]) -> onStart -> onResume | Zabití procesu neprochází životním cyklem: systém proces odstraní rovnou, takže `onDestroy` (a s ním `isFinishing`) nikdy nepřijde. Na zabití tedy nelze spoléhat při ukládání dat. Stav, který aktivita uložila v `onSaveInstanceState` ještě v době `onStop`, systém drží mimo proces, a proto dostane nový `onCreate` neprázdný `Bundle` a obnoví se vzhled. |
