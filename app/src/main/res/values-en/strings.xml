@@ -40,6 +40,9 @@
         <item quantity="other">%1$d cities</item>
     </plurals>
 
+    <string name="zpet">Back</string>
+    <string name="detail_nenalezeno">The city could not be found.</string>
+
     <string name="vizitka_email_popis">E-mail: %1$s</string>
     <string name="vizitka_avatar_popis">Avatar: %1$s</string>
 </resources>
