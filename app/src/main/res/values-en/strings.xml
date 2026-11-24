@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">Weather Diary</string>
+    <string name="seznam_titulek">My cities</string>
+    <string name="seznam_titulek_souhrn">%1$s — %2$s</string>
+    <plurals name="pocet_zaznamu">
+        <item quantity="one">%1$d record</item>
+        <item quantity="other">%1$d records</item>
+    </plurals>
+    <string name="otevri_detail">Open city detail</string>
+    <string name="mesto_nezname">Unknown city</string>
+    <string name="sdilet_zaznam">Share record</string>
+    <string name="sdileny_text">%1$s: %2$.1f °C — logged in Weather Diary</string>
+    <string name="teplota_format">%1$.1f °C</string>
+    <string name="teplota_chybi">Temperature unavailable</string>
+    <string name="detail_souhrn">%1$s is currently %2$.1f °C</string>
+    <string name="poslat_zpravu">Add record</string>
+    <string name="title_activity_detail_mesta">City detail</string>
+
+    <string name="poloha_zjistit">Find my location</string>
+    <string name="poloha_vysvetleni">Weather Diary uses your approximate location only to show the weather around you as soon as you open the app, so you don\'t have to search for your city by hand. Your location is never sent anywhere or stored.</string>
+    <string name="poloha_pokracovat">Got it, continue</string>
+    <string name="poloha_bez_opravneni">Without access to your location we can\'t show the weather around you. Everything else, including the city list, details and records, works as usual.</string>
+    <string name="otevrit_nastaveni">Open settings</string>
+    <string name="poloha_povolena">Location is allowed</string>
+    <string name="poloha_souradnice">Latitude %1$.4f, longitude %2$.4f</string>
+    <string name="poloha_nezjistena">Your location could not be determined yet (the device has none stored).</string>
+</resources>
