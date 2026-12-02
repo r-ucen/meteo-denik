@@ -1,0 +1,6 @@
+I OkHttp  : <-- HTTP FAILED: java.net.UnknownHostException: Unable to resolve host "api.open-meteo.com": No address associated with hostname. https://api.open-meteo.com/v1/forecast?latitude=49.2265&longitude=17.6683&current=temperature_2m%2Crelative_humidity_2m%2Cweather_code%2Cwind_speed_10m&timezone=auto (5ms)
+W Sit     : Selhání Zlín: BEZ_PRIPOJENI
+I OkHttp  : <-- HTTP FAILED: java.net.UnknownHostException: Unable to resolve host "api.open-meteo.com": No address associated with hostname. https://api.open-meteo.com/v1/forecast?latitude=49.1951&longitude=16.6068&current=temperature_2m%2Crelative_humidity_2m%2Cweather_code%2Cwind_speed_10m&timezone=auto (1ms)
+W Sit     : Selhání Brno: BEZ_PRIPOJENI
+I OkHttp  : <-- HTTP FAILED: java.net.UnknownHostException: Unable to resolve host "api.open-meteo.com": No address associated with hostname. https://api.open-meteo.com/v1/forecast?latitude=49.8209&longitude=18.2625&current=temperature_2m%2Crelative_humidity_2m%2Cweather_code%2Cwind_speed_10m&timezone=auto (1ms)
+W Sit     : Selhání Ostrava: BEZ_PRIPOJENI

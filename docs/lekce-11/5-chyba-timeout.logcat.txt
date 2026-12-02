@@ -1,0 +1,6 @@
+I OkHttp  : <-- HTTP FAILED: java.net.SocketTimeoutException: Read timed out. https://api.open-meteo.com/v1/forecast?latitude=49.2265&longitude=17.6683&current=temperature_2m%2Crelative_humidity_2m%2Cweather_code%2Cwind_speed_10m&timezone=auto (57ms)
+W Sit     : Selhání Zlín: SERVER_NEODPOVIDA
+I OkHttp  : <-- HTTP FAILED: java.net.SocketTimeoutException: Read timed out. https://api.open-meteo.com/v1/forecast?latitude=49.1951&longitude=16.6068&current=temperature_2m%2Crelative_humidity_2m%2Cweather_code%2Cwind_speed_10m&timezone=auto (55ms)
+W Sit     : Selhání Brno: SERVER_NEODPOVIDA
+I OkHttp  : <-- HTTP FAILED: java.net.SocketTimeoutException: Read timed out. https://api.open-meteo.com/v1/forecast?latitude=49.8209&longitude=18.2625&current=temperature_2m%2Crelative_humidity_2m%2Cweather_code%2Cwind_speed_10m&timezone=auto (117ms)
+W Sit     : Selhání Ostrava: SERVER_NEODPOVIDA

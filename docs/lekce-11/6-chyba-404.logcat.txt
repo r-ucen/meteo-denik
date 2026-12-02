@@ -1,0 +1,6 @@
+I OkHttp  : <-- 404 Not Found https://api.open-meteo.com/v1/neexistuje?latitude=49.2265&longitude=17.6683&current=temperature_2m%2Crelative_humidity_2m%2Cweather_code%2Cwind_speed_10m&timezone=auto (262ms)
+W Sit     : Selhání Zlín: CHYBA_POZADAVKU
+I OkHttp  : <-- 404 Not Found https://api.open-meteo.com/v1/neexistuje?latitude=49.1951&longitude=16.6068&current=temperature_2m%2Crelative_humidity_2m%2Cweather_code%2Cwind_speed_10m&timezone=auto (48ms)
+W Sit     : Selhání Brno: CHYBA_POZADAVKU
+I OkHttp  : <-- 404 Not Found https://api.open-meteo.com/v1/neexistuje?latitude=49.8209&longitude=18.2625&current=temperature_2m%2Crelative_humidity_2m%2Cweather_code%2Cwind_speed_10m&timezone=auto (48ms)
+W Sit     : Selhání Ostrava: CHYBA_POZADAVKU

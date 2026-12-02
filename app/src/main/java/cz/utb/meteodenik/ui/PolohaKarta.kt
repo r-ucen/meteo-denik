@@ -56,7 +56,7 @@ private fun posledniPoloha(context: Context): Location? {
 }
 
 @Composable
-fun PolohaKarta(onPolohaPovolena: () -> Unit = {}) {
+fun PolohaKarta(modifier: Modifier = Modifier, onPolohaPovolena: () -> Unit = {}) {
     val context = LocalContext.current
     val activity = LocalActivity.current
 
@@ -98,7 +98,7 @@ fun PolohaKarta(onPolohaPovolena: () -> Unit = {}) {
         onDispose { lifecycle?.removeObserver(pozorovatel) }
     }
 
-    Column(modifier = Modifier.padding(vertical = 16.dp)) {
+    Column(modifier = modifier.padding(vertical = 16.dp)) {
         when (stav) {
             StavOpravneni.UDELENO -> {
                 Text(stringResource(R.string.poloha_povolena))
