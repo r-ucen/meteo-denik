@@ -1,0 +1,4 @@
+OK    ExampleUnitTest.addition_isCorrect  (0.006 s)
+OK    MestaViewModelTest.neuspesna obnova neschova data z databaze  (1.788 s)
+OK    MestaViewModelTest.pri chybe site se do stavu dostane duvod selhani  (0.137 s)
+OK    MestaViewModelTest.prepnuti jednotky se okamzite projevi ve stavu  (0.142 s)

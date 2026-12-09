@@ -29,6 +29,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import cz.utb.meteodenik.R
 import cz.utb.meteodenik.data.DuvodSelhani
+import cz.utb.meteodenik.data.nastaveni.JednotkaTeploty
+import cz.utb.meteodenik.model.Mesto
+import cz.utb.meteodenik.model.MestoSPocasim
 import cz.utb.meteodenik.ui.PolohaKarta
 import cz.utb.meteodenik.ui.theme.MeteoDenikTheme
 
@@ -43,8 +46,9 @@ fun SeznamMestObsah(
     stav: MestaUiState,
     onZkusitZnovu: () -> Unit,
     onObnovit: () -> Unit,
+    onPrepnoutJednotky: () -> Unit,
     onMestoKliknuto: (Int) -> Unit,
-    onSmazMesto: (Int) -> Unit,
+    onSmazMesto: (Mesto) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Scaffold(
@@ -53,7 +57,9 @@ fun SeznamMestObsah(
             TopAppBar(
                 title = { Text(text = stringResource(R.string.mesta_titulek)) },
                 actions = {
-                    // Uživatelské gesto = vynucená obnova, cache Repository se obejde.
+                    TextButton(onClick = onPrepnoutJednotky) {
+                        Text(stringResource(R.string.prepnout_jednotky))
+                    }
                     TextButton(onClick = onObnovit) {
                         Text(stringResource(R.string.akce_obnovit))
                     }
@@ -77,10 +83,17 @@ fun SeznamMestObsah(
                     modifier = Modifier.fillMaxWidth().padding(16.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(
-                        text = stringResource(stav.chyba.textProUzivatele()),
-                        modifier = Modifier.weight(1f)
-                    )
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(text = stringResource(stav.chyba.textProUzivatele()))
+                        // Offline-first: data z databáze zůstávají vidět, jen se je nepovedlo obnovit.
+                        if (stav.mesta.any { it.pocasi != null }) {
+                            Text(
+                                text = stringResource(R.string.chyba_zobrazena_ulozena_data),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
                     Button(onClick = onZkusitZnovu) {
                         Text(stringResource(R.string.akce_zkusit_znovu))
                     }
@@ -112,8 +125,8 @@ fun SeznamMestObsah(
                     items(stav.mesta, key = { it.mesto.id }) { radek ->
                         MestoKarta(
                             radek = radek,
-                            vybrane = radek.mesto.id == stav.vybraneMestoId,
-                            onSmazat = { onSmazMesto(radek.mesto.id) },
+                            jednotka = stav.jednotka,
+                            onSmazat = { onSmazMesto(radek.mesto) },
                             modifier = Modifier.clickable { onMestoKliknuto(radek.mesto.id) }
                         )
                     }
@@ -129,8 +142,9 @@ fun SeznamMestObsah(
 private fun SeznamMestObsahUspechPreview() {
     MeteoDenikTheme {
         SeznamMestObsah(
-            stav = MestaUiState(mesta = ukazkoveRadky, vybraneMestoId = 2),
-            onZkusitZnovu = {}, onObnovit = {}, onMestoKliknuto = {}, onSmazMesto = {}
+            stav = MestaUiState(mesta = ukazkoveRadky),
+            onZkusitZnovu = {}, onObnovit = {}, onPrepnoutJednotky = {},
+            onMestoKliknuto = {}, onSmazMesto = {}
         )
     }
 }
@@ -141,7 +155,20 @@ private fun SeznamMestObsahNacitaniPreview() {
     MeteoDenikTheme {
         SeznamMestObsah(
             stav = MestaUiState(mesta = ukazkoveRadky.map { MestoSPocasim(it.mesto) }, nacitaSe = true),
-            onZkusitZnovu = {}, onObnovit = {}, onMestoKliknuto = {}, onSmazMesto = {}
+            onZkusitZnovu = {}, onObnovit = {}, onPrepnoutJednotky = {},
+            onMestoKliknuto = {}, onSmazMesto = {}
+        )
+    }
+}
+
+@Preview(name = "Fahrenheit", showBackground = true)
+@Composable
+private fun SeznamMestObsahFahrenheitPreview() {
+    MeteoDenikTheme {
+        SeznamMestObsah(
+            stav = MestaUiState(mesta = ukazkoveRadky, jednotka = JednotkaTeploty.FAHRENHEIT),
+            onZkusitZnovu = {}, onObnovit = {}, onPrepnoutJednotky = {},
+            onMestoKliknuto = {}, onSmazMesto = {}
         )
     }
 }
@@ -155,7 +182,8 @@ private fun SeznamMestObsahChybaPreview() {
                 mesta = ukazkoveRadky,
                 chyba = DuvodSelhani.BEZ_PRIPOJENI
             ),
-            onZkusitZnovu = {}, onObnovit = {}, onMestoKliknuto = {}, onSmazMesto = {}
+            onZkusitZnovu = {}, onObnovit = {}, onPrepnoutJednotky = {},
+            onMestoKliknuto = {}, onSmazMesto = {}
         )
     }
 }

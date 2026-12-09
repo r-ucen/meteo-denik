@@ -1,0 +1,4 @@
+12-09 18:54:05.312 31405 31405 D Databaze: poskytniDatabazi: vyrábím instanci MeteoDatabaze
+12-09 18:54:07.549 31405 31446 I OkHttp  : <-- 200 OK https://api.open-meteo.com/v1/forecast (2075ms)
+12-09 18:54:07.764 31405 31446 I OkHttp  : <-- 200 OK https://api.open-meteo.com/v1/forecast (192ms)
+12-09 18:54:07.975 31405 31446 I OkHttp  : <-- 200 OK https://api.open-meteo.com/v1/forecast (196ms)

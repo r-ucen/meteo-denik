@@ -1,7 +1,6 @@
 package cz.utb.meteodenik.ui.mesta
 
 import android.content.res.Configuration
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,7 +26,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import cz.utb.meteodenik.R
+import cz.utb.meteodenik.data.nastaveni.JednotkaTeploty
 import cz.utb.meteodenik.model.Mesto
+import cz.utb.meteodenik.model.MestoSPocasim
 import cz.utb.meteodenik.model.MeteoZaznam
 import cz.utb.meteodenik.model.StavPocasi
 import cz.utb.meteodenik.ui.theme.MeteoDenikTheme
@@ -37,17 +38,14 @@ import java.time.LocalDateTime
 @Composable
 fun MestoKarta(
     radek: MestoSPocasim,
+    jednotka: JednotkaTeploty,
     onSmazat: () -> Unit,
-    modifier: Modifier = Modifier,
-    vybrane: Boolean = false                      // vybrané město dostane rámeček
+    modifier: Modifier = Modifier
 ) {
     val mesto = radek.mesto
     val popisSmazani = stringResource(R.string.mesto_smazat_popis, mesto.nazev)
 
-    Card(
-        modifier = modifier.fillMaxWidth(),
-        border = if (vybrane) BorderStroke(2.dp, MaterialTheme.colorScheme.primary) else null
-    ) {
+    Card(modifier = modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier.padding(start = 16.dp, top = 8.dp, bottom = 8.dp, end = 8.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -80,8 +78,8 @@ fun MestoKarta(
                 Text(
                     text = if (pocasi != null) {
                         stringResource(
-                            R.string.mesto_radek_pocasi,
-                            pocasi.teplotaC,
+                            R.string.mesto_radek_pocasi_text,
+                            formatTeplota(pocasi.teplotaC, jednotka),
                             stringResource(pocasi.stav.textProUzivatele())
                         )
                     } else {
@@ -122,9 +120,11 @@ internal val ukazkoveRadky = listOf(
 private fun MestoKartaPreview() {
     MeteoDenikTheme {
         Column(modifier = Modifier.padding(16.dp)) {
-            MestoKarta(radek = ukazkoveRadky[0], onSmazat = {})
+            MestoKarta(radek = ukazkoveRadky[0], jednotka = JednotkaTeploty.CELSIUS, onSmazat = {})
             Spacer(modifier = Modifier.padding(4.dp))
-            MestoKarta(radek = ukazkoveRadky[2], onSmazat = {}, vybrane = true)
+            MestoKarta(radek = ukazkoveRadky[0], jednotka = JednotkaTeploty.FAHRENHEIT, onSmazat = {})
+            Spacer(modifier = Modifier.padding(4.dp))
+            MestoKarta(radek = ukazkoveRadky[2], jednotka = JednotkaTeploty.CELSIUS, onSmazat = {})
         }
     }
 }

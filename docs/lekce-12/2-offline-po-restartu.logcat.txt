@@ -1,0 +1,7 @@
+12-09 18:54:22.754 31648 31648 D Databaze: poskytniDatabazi: vyrábím instanci MeteoDatabaze
+12-09 18:54:22.920 31648 31700 I OkHttp  : <-- HTTP FAILED: java.net.UnknownHostException: Unable to resolve host "api.open-meteo.com": No address associated with hostname. https://api.open-meteo.com/v1/forecast (6ms)
+12-09 18:54:22.921 31648 31648 W Sit     : Selhání Brno: BEZ_PRIPOJENI
+12-09 18:54:22.927 31648 31700 I OkHttp  : <-- HTTP FAILED: java.net.UnknownHostException: Unable to resolve host "api.open-meteo.com": No address associated with hostname. https://api.open-meteo.com/v1/forecast (3ms)
+12-09 18:54:22.982 31648 31648 W Sit     : Selhání Ostrava: BEZ_PRIPOJENI
+12-09 18:54:22.986 31648 31700 I OkHttp  : <-- HTTP FAILED: java.net.UnknownHostException: Unable to resolve host "api.open-meteo.com": No address associated with hostname. https://api.open-meteo.com/v1/forecast (1ms)
+12-09 18:54:23.000 31648 31648 W Sit     : Selhání Zlín: BEZ_PRIPOJENI
