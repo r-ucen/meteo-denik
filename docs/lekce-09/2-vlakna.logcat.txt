@@ -1,0 +1,4 @@
+--------- beginning of main
+12-17 12:24:37.693 D/Vlakna  (  924): nactiHistorii před voláním zdroje: main
+12-17 12:24:37.693 D/Vlakna  (  924): tydenniHistorie(Zlín) začátek: DefaultDispatcher-worker-2
+12-17 12:24:39.694 D/Vlakna  (  924): tydenniHistorie(Zlín) konec: DefaultDispatcher-worker-2

@@ -49,7 +49,8 @@ fun SeznamMestObsah(
     onPrepnoutJednotky: () -> Unit,
     onMestoKliknuto: (Int) -> Unit,
     onSmazMesto: (Mesto) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    nadSeznamem: @Composable () -> Unit = {}    // slot: obsah ani Preview neznají Hilt a WorkManager
 ) {
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -100,42 +101,42 @@ fun SeznamMestObsah(
                 }
             }
 
-            PolohaKarta(modifier = Modifier.padding(horizontal = 16.dp))
-
-            Text(
-                text = pluralStringResource(R.plurals.mesta_pocet, stav.mesta.size, stav.mesta.size),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = 16.dp)
-            )
-
-            if (stav.mesta.isEmpty()) {
-                Text(
-                    text = stringResource(R.string.mesta_prazdno),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(16.dp)
-                )
-            } else {
-                LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    items(stav.mesta, key = { it.mesto.id }) { radek ->
-                        MestoKarta(
-                            radek = radek,
-                            jednotka = stav.jednotka,
-                            onSmazat = { onSmazMesto(radek.mesto) },
-                            modifier = Modifier.clickable { onMestoKliknuto(radek.mesto.id) }
+            // Hlavička i města jsou v jednom LazyColumn, takže se scrolluje celá obrazovka.
+            LazyColumn(
+                modifier = Modifier.fillMaxSize(),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                item(key = "poloha") { PolohaKarta() }
+                item(key = "nad-seznamem") { nadSeznamem() }
+                item(key = "pocet") {
+                    Text(
+                        text = pluralStringResource(R.plurals.mesta_pocet, stav.mesta.size, stav.mesta.size),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+                if (stav.mesta.isEmpty()) {
+                    item(key = "prazdno") {
+                        Text(
+                            text = stringResource(R.string.mesta_prazdno),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
+                }
+                items(stav.mesta, key = { it.mesto.id }) { radek ->
+                    MestoKarta(
+                        radek = radek,
+                        jednotka = stav.jednotka,
+                        onSmazat = { onSmazMesto(radek.mesto) },
+                        modifier = Modifier.clickable { onMestoKliknuto(radek.mesto.id) }
+                    )
                 }
             }
         }
     }
 }
-
 @Preview(name = "Úspěch — světlý", showBackground = true)
 @Preview(name = "Úspěch — tmavý", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable

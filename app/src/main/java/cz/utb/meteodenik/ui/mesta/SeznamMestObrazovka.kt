@@ -1,8 +1,11 @@
 package cz.utb.meteodenik.ui.mesta
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
@@ -22,6 +25,12 @@ fun SeznamMestObrazovka(
         onPrepnoutJednotky = viewModel::prepniJednotku,
         onMestoKliknuto = onMestoKliknuto,      // o navigaci rozhoduje NavHost
         onSmazMesto = viewModel::smazMesto,
-        modifier = modifier
+        modifier = modifier,
+        nadSeznamem = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                HistorieSekce()
+                PraceSekce()
+            }
+        }
     )
 }

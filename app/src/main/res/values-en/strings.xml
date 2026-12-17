@@ -70,6 +70,14 @@
     <string name="chyba_jina_site">The connection could not be completed.</string>
     <string name="chyba_zobrazena_ulozena_data">Showing the last saved data.</string>
 
+    <string name="historie_nacist">Load history</string>
+    <string name="historie_chyba">Error: %1$s</string>
+    <string name="prace_naplanovat_aktualizaci">Schedule refresh</string>
+    <string name="prace_aktualizovat_hned">Refresh now (worker)</string>
+    <string name="prace_naplanovat_historii">Schedule history</string>
+    <string name="prace_stav_ulohy">Task state: %1$s</string>
+    <string name="prace_nenaplanovano">not scheduled</string>
+
     <string name="zpet">Back</string>
     <string name="detail_nenalezeno">The city could not be found.</string>
 
