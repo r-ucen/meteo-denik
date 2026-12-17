@@ -1,0 +1,6 @@
+12-17 12:27:14.900 D/WM-WorkerWrapper( 1304): Starting work for cz.utb.meteodenik.prace.HistorieWorker
+12-17 12:27:14.902 I/HistorieWorker( 1304): Spouštím pro město Zlín (pokus 2)
+12-17 12:27:14.903 D/Vlakna  ( 1304): tydenniHistorie(Zlín) začátek: DefaultDispatcher-worker-3
+12-17 12:27:16.903 D/Vlakna  ( 1304): tydenniHistorie(Zlín) konec: DefaultDispatcher-worker-3
+12-17 12:27:16.905 I/HistorieWorker( 1304): Hotovo, staženo dnů: 7
+12-17 12:27:16.914 I/WM-WorkerWrapper( 1304): Worker result SUCCESS for Work [ id=552f0460-cfbd-4cea-b67d-878cd979aa31, tags={ cz.utb.meteodenik.prace.HistorieWorker,meteo } ]

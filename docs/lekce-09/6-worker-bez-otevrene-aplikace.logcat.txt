@@ -1,0 +1,6 @@
+12-17 12:28:17.777 D/WM-SystemJobService( 2273): onStartJob for WorkGenerationalId(workSpecId=52677c4f-821b-4651-b430-a232d716da19, generation=0)
+12-17 12:28:17.999 D/WM-WorkerWrapper( 2273): Starting work for cz.utb.meteodenik.prace.AktualizaceWorker
+12-17 12:28:18.160 W/Sit     ( 2273): Selhání Brno: BEZ_PRIPOJENI
+12-17 12:28:18.177 W/Sit     ( 2273): Selhání Ostrava: BEZ_PRIPOJENI
+12-17 12:28:18.195 I/WM-WorkerWrapper( 2273): Worker result RETRY for Work [ id=52677c4f-821b-4651-b430-a232d716da19, tags={ cz.utb.meteodenik.prace.AktualizaceWorker,meteo } ]
+12-17 12:28:18.228 D/WM-SystemJobService( 2273): 52677c4f-821b-4651-b430-a232d716da19 executed on JobScheduler
